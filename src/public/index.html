@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyLink - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-6 py-4">
+      <h1 class="text-3xl font-bold text-blue-600">🔗 TinyLink</h1>
+      <p class="text-gray-600">URL Shortener Dashboard</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 py-8">
+    <!-- Create Link Form -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-semibold mb-4">Create Short Link</h2>
+      
+      <div id="alert" class="hidden mb-4 p-4 rounded"></div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Target URL *
+          </label>
+          <input 
+            type="url" 
+            id="urlInput" 
+            placeholder="https://example.com/very-long-url"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Custom Code (optional, 6-8 characters)
+          </label>
+          <input 
+            type="text" 
+            id="customCodeInput" 
+            placeholder="mycode"
+            maxlength="8"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          <p class="text-xs text-gray-500 mt-1">Leave empty for auto-generated code</p>
+        </div>
+
+        <button 
+          id="createBtn"
+          class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition font-medium"
+        >
+          Create Short Link
+        </button>
+      </div>
+    </div>
+
+    <!-- Links Table -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-semibold">Your Links</h2>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search links..."
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      <div id="loading" class="p-8 text-center text-gray-500">
+        Loading links...
+      </div>
+
+      <div id="emptyState" class="hidden p-8 text-center text-gray-500">
+        No links yet. Create your first one above! 
+      </div>
+
+      <div id="tableContainer" class="hidden overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Code</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Target URL</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Clicks</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Clicked</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="linksTableBody" class="divide-y divide-gray-200">
+            <!-- Links will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
